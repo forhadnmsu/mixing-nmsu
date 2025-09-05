@@ -1,0 +1,1218 @@
+INPUT  = /seaquest/users/mhossain/mixing_abi/work_gpvm/scratch/01/27/70/in
+OUTPUT = /seaquest/users/mhossain/mixing_abi/work_gpvm/scratch/01/27/70/out
+HOST   = spinquestgpvm01.fnal.gov
+PWD    = /seaquest/users/mhossain/mixing_abi/work_gpvm/scratch/01/27/70/exe
+app
+etc
+software
+users
+======================
+SeaQuest Software Ready
+----------------------
+SEAQUEST_RELEASE=r2.0.0
+SEAQUEST_PLATFORM=x86_64-al93-gcc114
+SEAQUEST_INSTALL_ROOT=/exp/seaquest/app/software/osg/software/AL9
+SEAQUEST_DISTRIBUTION_ROOT=/exp/seaquest/app/software/osg/software/AL9/Distribution
+======================
+E906_SOFTWARE = /exp/seaquest/app/software/osg/software
+Checking CVMFS mount...
+DetectorConstruction.hh
+EventReducer.h
+FastTracklet.h
+FastTrackletLinkDef.h
+Field.hh
+GenericSD.hh
+GeomSvc.h
+GlobalConsts.h
+JobOptsSvc.h
+KalmanFastTracking.h
+KalmanFilter.h
+KalmanFitter.h
+KalmanTrack.h
+KalmanUtil.h
+MCHit.hh
+MySQLSvc.h
+RTCurveFitter.h
+SMillepede.h
+SMillepedeUtil.h
+SMillepedeUtilLinkDef.h
+SRawEvent.h
+SRawEventLinkDef.h
+SRecEvent.h
+SRecEventLinkDef.h
+Settings.hh
+TPhysicsList.hh
+TabulatedField3D.hh
+TrackExtrapolator.hh
+TriggerAnalyzer.h
+TriggerRoad.h
+TriggerRoadLinkDef.h
+VertexFit.h
+Checking CVMFS mount...
+app
+etc
+software
+users
+
+Processing AnaStep1.C("67", 12770, "/seaquest/users/mhossain/mixing_abi/work_gpvm/scratch/01/27/70/in/digit_012770_R007.root", "/seaquest/users/mhossain/mixing_abi/work_gpvm/scratch/01/27/70/in/vertex_012770_r1.7.0.root", 0)...
+AnaStep1: ds=67, run_id=12770, fn_raw=/seaquest/users/mhossain/mixing_abi/work_gpvm/scratch/01/27/70/in/digit_012770_R007.root, fn_rec=/seaquest/users/mhossain/mixing_abi/work_gpvm/scratch/01/27/70/in/vertex_012770_r1.7.0.root, n_evt=0
+Using: opts/ opt file
+GeomSvc: loaded basic spectrometer setup from geometry schema geometry_G18_run3
+GeomSvc: loaded hodoscope alignment parameters from /exp/seaquest/app/software/osg/software/AL9/seaquest/ktracker202508/alignment/run3/alignment_hodo.txt
+GeomSvc: loaded prop. tube alignment parameters from /exp/seaquest/app/software/osg/software/AL9/seaquest/ktracker202508/alignment/run3/alignment_prop.txt
+GeomSvc: loaded millepede-based alignment parameters from /exp/seaquest/app/software/osg/software/AL9/seaquest/ktracker202508/alignment/run3/align_mille.txt
+GeomSvc: loaded calibration parameters from /exp/seaquest/app/software/osg/software/AL9/seaquest/ktracker202508/alignment/run3/calibration.txt
+GeomSvc: unable to load realistic performance parameters from $KTRACKER_ROOT/alignment/run2/performance.txt, will use default numbers instead.
+ No. of raw events: 183789
+N of events:  all = 183789, to be analyzed = 183789
+
+
+=================  Collecting track and event info starts ===================
+ .  .  .  .  .  .  .  .  . 10000
+ .  .  .  .  .  .  .  .  . 20000
+ .  .  .  .  .  .  .  .  . 30000
+ .  .  .  .  .  .  .  .  . 40000
+ .  .  .  .  .  .  .  .  . 50000
+ .  .  .  .  .  .  .  .  . 60000
+ .  .  .  .  .  .  .  .  . 70000
+ .  .  .  .  .  .  .  .  . 80000
+ .  .  .  .  .  .  .  .  . 90000
+ .  .  .  .  .  .  .  .  . 100000
+ .  .  .  .  .  .  .  .  . 110000
+ .  .  .  .  .  .  .  .  . 120000
+ .  .  .  .  .  .  .  .  . 130000
+ .  .  .  .  .  .  .  .  . 140000
+ .  .  .  .  .  .  .  .  . 150000
+ .  .  .  .  .  .  .  .  . 160000
+ .  .  .  .  .  .  .  .  . 170000
+ .  .  .  .  .  .  .  .  . 180000
+ .  .  . 
+================Collecting track and envent info Ended, cpu time taken: ===84.724
+
+
+=================  Sorting starts ===================
+ No. of enteries to be sorted: 74929
+
+================ Sorting Ended, cpu time taken: ===10.0906
+
+
+======================  Mixing Begins========================
+No. of entries from sorted tree: 74929
+
+================ Mixing Ended, CPU time taken in sec: ===9.55491
+
+
+======================== Vertexing Starts ================ 
+Mixflag: 0
+
+*************************************************************
+ Geant4 version Name: geant4-09-06-patch-02    (17-May-2013)
+                      Copyright : Geant4 Collaboration
+                      Reference : NIM A 506 (2003), 250-303
+                            WWW : http://cern.ch/geant4
+*************************************************************
+
+ creating G4RunManagerKernel 0xb1f0370
+detector constructor
+begin Construct routine...
+Initializing sensitive detector manager...
+Finished initializing sensitive detector manager!
+Setting attributes...
+Finished setting attributes!
+Setting up physical magnetic field...
+Preparing to read magnetic field map file...
+Reading field maps...
+
+-----------------------------------------------------------
+      Magnetic field
+-----------------------------------------------------------
+ ---> Reading the field grid from /cvmfs/seaquest.opensciencegrid.org/seaquest/software/e1039/resource/geometry/magnetic_fields/tab.Fmag ... 
+  [ Number of values x,y,z: 131 121 73 ] 
+
+ ---> ... done reading 
+
+ ---> Min values x,y,z: -330.2 -304.8 -203.2 cm 
+ ---> Max values x,y,z: 330.2 304.8 711.2 cm 
+ ---> The field will be offset by 0 cm 
+
+ ---> Dif values x,y,z (range): 660.4 609.6 914.4 cm in z 
+-----------------------------------------------------------
+
+-----------------------------------------------------------
+      Magnetic field
+-----------------------------------------------------------
+ ---> Reading the field grid from /cvmfs/seaquest.opensciencegrid.org/seaquest/software/e1039/resource/geometry/magnetic_fields/tab.Kmag ... 
+  [ Number of values x,y,z: 49 37 81 ] 
+
+ ---> ... done reading 
+
+ ---> Min values x,y,z: -304.8 -228.6 -508 cm 
+ ---> Max values x,y,z: 304.8 228.6 508 cm 
+ ---> The field will be offset by -1041.8 cm 
+
+ ---> Dif values x,y,z (range): 609.6 457.2 1016 cm in z 
+-----------------------------------------------------------
+Finished loading magnetic field map files!
+******************1*******************
+here comes the material tables
+
+***** Table : Nb of elements = 19 *****
+
+ Element: Nitrogen (N)   Z =  7.0   N =  14.0   A =  14.00 g/mole
+         --->  Isotope:   N14   Z =  7   N =  14   A =  14.00 g/mole   abundance:  99.63 %
+         --->  Isotope:   N15   Z =  7   N =  15   A =  15.00 g/mole   abundance:   0.37 %
+
+ Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+
+ Element: liquidDeuterium (liqD)   Z =  1.0   N =   2.0   A =   2.01 g/mole
+         --->  Isotope: liqD1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope: liqD2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+
+ Element: Iron (Fe)   Z = 26.0   N =  55.8   A =  55.84 g/mole
+         --->  Isotope:  Fe54   Z = 26   N =  54   A =  53.94 g/mole   abundance:   5.84 %
+         --->  Isotope:  Fe56   Z = 26   N =  56   A =  55.93 g/mole   abundance:  91.75 %
+         --->  Isotope:  Fe57   Z = 26   N =  57   A =  56.94 g/mole   abundance:   2.12 %
+         --->  Isotope:  Fe58   Z = 26   N =  58   A =  57.93 g/mole   abundance:   0.28 %
+
+ Element: Aluminum (AL)   Z = 13.0   N =  27.0   A =  26.98 g/mole
+         --->  Isotope:  AL27   Z = 13   N =  27   A =  26.98 g/mole   abundance: 100.00 %
+
+ Element: Boron (B)   Z =  5.0   N =  10.8   A =  10.81 g/mole
+         --->  Isotope:   B10   Z =  5   N =  10   A =  10.01 g/mole   abundance:  19.90 %
+         --->  Isotope:   B11   Z =  5   N =  11   A =  11.01 g/mole   abundance:  80.10 %
+
+ Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+
+ Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+
+ Element: Silicon (Si)   Z = 14.0   N =  28.1   A =  28.09 g/mole
+         --->  Isotope:  Si28   Z = 14   N =  28   A =  27.98 g/mole   abundance:  92.23 %
+         --->  Isotope:  Si29   Z = 14   N =  29   A =  28.98 g/mole   abundance:   4.68 %
+         --->  Isotope:  Si30   Z = 14   N =  30   A =  29.97 g/mole   abundance:   3.09 %
+
+ Element: Calcium (Ca)   Z = 20.0   N =  40.1   A =  40.08 g/mole
+         --->  Isotope:  Ca40   Z = 20   N =  40   A =  39.96 g/mole   abundance:  96.94 %
+         --->  Isotope:  Ca42   Z = 20   N =  42   A =  41.96 g/mole   abundance:   0.65 %
+         --->  Isotope:  Ca43   Z = 20   N =  43   A =  42.96 g/mole   abundance:   0.14 %
+         --->  Isotope:  Ca44   Z = 20   N =  44   A =  43.96 g/mole   abundance:   2.09 %
+         --->  Isotope:  Ca46   Z = 20   N =  46   A =  45.95 g/mole   abundance:   0.00 %
+         --->  Isotope:  Ca48   Z = 20   N =  48   A =  47.95 g/mole   abundance:   0.19 %
+
+ Element: Sodium (Na)   Z = 11.0   N =  23.0   A =  22.99 g/mole
+         --->  Isotope:  Na23   Z = 11   N =  23   A =  22.99 g/mole   abundance: 100.00 %
+
+ Element: Potassium (K)   Z = 19.0   N =  39.1   A =  39.10 g/mole
+         --->  Isotope:   K39   Z = 19   N =  39   A =  38.96 g/mole   abundance:  93.26 %
+         --->  Isotope:   K40   Z = 19   N =  40   A =  39.96 g/mole   abundance:   0.01 %
+         --->  Isotope:   K41   Z = 19   N =  41   A =  40.96 g/mole   abundance:   6.73 %
+
+ Element: Mercury (Hg)   Z = 80.0   N = 200.6   A = 200.59 g/mole
+         --->  Isotope: Hg196   Z = 80   N = 196   A = 195.97 g/mole   abundance:   0.15 %
+         --->  Isotope: Hg198   Z = 80   N = 198   A = 197.97 g/mole   abundance:   9.97 %
+         --->  Isotope: Hg199   Z = 80   N = 199   A = 198.97 g/mole   abundance:  16.87 %
+         --->  Isotope: Hg200   Z = 80   N = 200   A = 199.97 g/mole   abundance:  23.10 %
+         --->  Isotope: Hg201   Z = 80   N = 201   A = 200.97 g/mole   abundance:  13.18 %
+         --->  Isotope: Hg202   Z = 80   N = 202   A = 201.97 g/mole   abundance:  29.86 %
+         --->  Isotope: Hg204   Z = 80   N = 204   A = 203.97 g/mole   abundance:   6.87 %
+
+ Element: Argon (Ar)   Z = 18.0   N =  39.9   A =  39.95 g/mole
+         --->  Isotope:  Ar36   Z = 18   N =  36   A =  35.97 g/mole   abundance:   0.34 %
+         --->  Isotope:  Ar38   Z = 18   N =  38   A =  37.96 g/mole   abundance:   0.06 %
+         --->  Isotope:  Ar40   Z = 18   N =  40   A =  39.96 g/mole   abundance:  99.60 %
+
+ Element: Fluorine (F)   Z =  9.0   N =  19.0   A =  19.00 g/mole
+         --->  Isotope:   F19   Z =  9   N =  19   A =  19.00 g/mole   abundance: 100.00 %
+
+ Element: Tungsten (W)   Z = 73.0   N = 183.8   A = 183.84 g/mole
+         --->  Isotope:  W180   Z = 73   N = 180   A = 179.95 g/mole   abundance:   0.01 %
+         --->  Isotope:  W181   Z = 73   N = 181   A = 180.95 g/mole   abundance:  99.99 %
+
+ Element: Titanium (Ti)   Z = 22.0   N =  47.9   A =  47.87 g/mole
+         --->  Isotope:  Ti46   Z = 22   N =  46   A =  45.95 g/mole   abundance:   8.25 %
+         --->  Isotope:  Ti47   Z = 22   N =  47   A =  46.95 g/mole   abundance:   7.44 %
+         --->  Isotope:  Ti48   Z = 22   N =  48   A =  47.95 g/mole   abundance:  73.72 %
+         --->  Isotope:  Ti49   Z = 22   N =  49   A =  48.95 g/mole   abundance:   5.41 %
+         --->  Isotope:  Ti50   Z = 22   N =  50   A =  49.94 g/mole   abundance:   5.18 %
+
+ Element: Helium (He)   Z =  2.0   N =   4.0   A =   4.00 g/mole
+         --->  Isotope:   He3   Z =  2   N =   3   A =   3.02 g/mole   abundance:   0.00 %
+         --->  Isotope:   He4   Z =  2   N =   4   A =   4.00 g/mole   abundance: 100.00 %
+
+ Element: Chromium (Cr)   Z = 24.0   N =  52.1   A =  52.05 g/mole
+         --->  Isotope:  Cr50   Z = 24   N =  50   A =  49.95 g/mole   abundance:   4.34 %
+         --->  Isotope:  Cr52   Z = 24   N =  52   A =  51.94 g/mole   abundance:  83.79 %
+         --->  Isotope:  Cr53   Z = 24   N =  53   A =  52.94 g/mole   abundance:   9.50 %
+         --->  Isotope:  Cr54   Z = 24   N =  54   A =  53.94 g/mole   abundance:   2.37 %
+
+
+
+***** Table : Nb of materials = 23 *****
+
+ Material:      Air    density:  1.290 mg/cm3  RadL: 288.693 m    Nucl.Int.Length: 659.063 m    Imean:  84.195 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Nitrogen (N)   Z =  7.0   N =  14.0   A =  14.00 g/mole
+         --->  Isotope:   N14   Z =  7   N =  14   A =  14.00 g/mole   abundance:  99.63 %
+         --->  Isotope:   N15   Z =  7   N =  15   A =  15.00 g/mole   abundance:   0.37 %
+          ElmMassFraction:  82.05 %  ElmAbundance  83.93 % 
+
+   --->  Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+          ElmMassFraction:  17.95 %  ElmAbundance  16.07 % 
+
+
+ Material: liquidDeuterium    density: 157.070 mg/cm3  RadL:   8.020 m    Nucl.Int.Length:   2.827 m    Imean:  19.200 eV 
+   --->  Element: liquidDeuterium (liqD)   Z =  1.0   N =   2.0   A =   2.01 g/mole
+         --->  Isotope: liqD1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope: liqD2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material:     Iron    density:  7.870 g/cm3   RadL:   1.758 cm   Nucl.Int.Length:  16.968 cm   Imean: 286.000 eV 
+   --->  Element: Iron (Fe)   Z = 26.0   N =  55.8   A =  55.84 g/mole
+         --->  Isotope:  Fe54   Z = 26   N =  54   A =  53.94 g/mole   abundance:   5.84 %
+         --->  Isotope:  Fe56   Z = 26   N =  56   A =  55.93 g/mole   abundance:  91.75 %
+         --->  Isotope:  Fe57   Z = 26   N =  57   A =  56.94 g/mole   abundance:   2.12 %
+         --->  Isotope:  Fe58   Z = 26   N =  58   A =  57.93 g/mole   abundance:   0.28 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material: Aluminum    density:  2.700 g/cm3   RadL:   8.893 cm   Nucl.Int.Length:  38.862 cm   Imean: 166.000 eV 
+   --->  Element: Aluminum (AL)   Z = 13.0   N =  27.0   A =  26.98 g/mole
+         --->  Isotope:  AL27   Z = 13   N =  27   A =  26.98 g/mole   abundance: 100.00 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material: BoratedPolyethylene    density: 950.001 mg/cm3  RadL:  65.152 cm   Nucl.Int.Length:  38.213 cm   Imean:  19.874 eV 
+   --->  Element: Boron (B)   Z =  5.0   N =  10.8   A =  10.81 g/mole
+         --->  Isotope:   B10   Z =  5   N =  10   A =  10.01 g/mole   abundance:  19.90 %
+         --->  Isotope:   B11   Z =  5   N =  11   A =  11.01 g/mole   abundance:  80.10 %
+          ElmMassFraction:   0.70 %  ElmAbundance   0.07 % 
+
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:   4.01 %  ElmAbundance   0.35 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:  95.28 %  ElmAbundance  99.58 % 
+
+
+ Material: Concrete    density:  2.030 g/cm3   RadL:  15.556 cm   Nucl.Int.Length:  36.076 cm   Imean:  68.874 eV 
+   --->  Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+          ElmMassFraction:  56.33 %  ElmAbundance  16.64 % 
+
+   --->  Element: Silicon (Si)   Z = 14.0   N =  28.1   A =  28.09 g/mole
+         --->  Isotope:  Si28   Z = 14   N =  28   A =  27.98 g/mole   abundance:  92.23 %
+         --->  Isotope:  Si29   Z = 14   N =  29   A =  28.98 g/mole   abundance:   4.68 %
+         --->  Isotope:  Si30   Z = 14   N =  30   A =  29.97 g/mole   abundance:   3.09 %
+          ElmMassFraction:  20.44 %  ElmAbundance   3.44 % 
+
+   --->  Element: Calcium (Ca)   Z = 20.0   N =  40.1   A =  40.08 g/mole
+         --->  Isotope:  Ca40   Z = 20   N =  40   A =  39.96 g/mole   abundance:  96.94 %
+         --->  Isotope:  Ca42   Z = 20   N =  42   A =  41.96 g/mole   abundance:   0.65 %
+         --->  Isotope:  Ca43   Z = 20   N =  43   A =  42.96 g/mole   abundance:   0.14 %
+         --->  Isotope:  Ca44   Z = 20   N =  44   A =  43.96 g/mole   abundance:   2.09 %
+         --->  Isotope:  Ca46   Z = 20   N =  46   A =  45.95 g/mole   abundance:   0.00 %
+         --->  Isotope:  Ca48   Z = 20   N =  48   A =  47.95 g/mole   abundance:   0.19 %
+          ElmMassFraction:   1.87 %  ElmAbundance   0.22 % 
+
+   --->  Element: Aluminum (AL)   Z = 13.0   N =  27.0   A =  26.98 g/mole
+         --->  Isotope:  AL27   Z = 13   N =  27   A =  26.98 g/mole   abundance: 100.00 %
+          ElmMassFraction:   2.15 %  ElmAbundance   0.38 % 
+
+   --->  Element: Sodium (Na)   Z = 11.0   N =  23.0   A =  22.99 g/mole
+         --->  Isotope:  Na23   Z = 11   N =  23   A =  22.99 g/mole   abundance: 100.00 %
+          ElmMassFraction:   1.19 %  ElmAbundance   0.24 % 
+
+   --->  Element: Iron (Fe)   Z = 26.0   N =  55.8   A =  55.84 g/mole
+         --->  Isotope:  Fe54   Z = 26   N =  54   A =  53.94 g/mole   abundance:   5.84 %
+         --->  Isotope:  Fe56   Z = 26   N =  56   A =  55.93 g/mole   abundance:  91.75 %
+         --->  Isotope:  Fe57   Z = 26   N =  57   A =  56.94 g/mole   abundance:   2.12 %
+         --->  Isotope:  Fe58   Z = 26   N =  58   A =  57.93 g/mole   abundance:   0.28 %
+          ElmMassFraction:   0.43 %  ElmAbundance   0.04 % 
+
+   --->  Element: Potassium (K)   Z = 19.0   N =  39.1   A =  39.10 g/mole
+         --->  Isotope:   K39   Z = 19   N =  39   A =  38.96 g/mole   abundance:  93.26 %
+         --->  Isotope:   K40   Z = 19   N =  40   A =  39.96 g/mole   abundance:   0.01 %
+         --->  Isotope:   K41   Z = 19   N =  41   A =  40.96 g/mole   abundance:   6.73 %
+          ElmMassFraction:   0.57 %  ElmAbundance   0.07 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:  16.87 %  ElmAbundance  78.92 % 
+
+   --->  Element: Mercury (Hg)   Z = 80.0   N = 200.6   A = 200.59 g/mole
+         --->  Isotope: Hg196   Z = 80   N = 196   A = 195.97 g/mole   abundance:   0.15 %
+         --->  Isotope: Hg198   Z = 80   N = 198   A = 197.97 g/mole   abundance:   9.97 %
+         --->  Isotope: Hg199   Z = 80   N = 199   A = 198.97 g/mole   abundance:  16.87 %
+         --->  Isotope: Hg200   Z = 80   N = 200   A = 199.97 g/mole   abundance:  23.10 %
+         --->  Isotope: Hg201   Z = 80   N = 201   A = 200.97 g/mole   abundance:  13.18 %
+         --->  Isotope: Hg202   Z = 80   N = 202   A = 201.97 g/mole   abundance:  29.86 %
+         --->  Isotope: Hg204   Z = 80   N = 204   A = 203.97 g/mole   abundance:   6.87 %
+          ElmMassFraction:   0.02 %  ElmAbundance   0.00 % 
+
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:   0.14 %  ElmAbundance   0.06 % 
+
+
+ Material: Scintillator    density:  1.023 g/cm3   RadL:  50.319 cm   Nucl.Int.Length:  47.007 cm   Imean:  30.099 eV 
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:  47.37 %  ElmAbundance   7.04 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:  52.63 %  ElmAbundance  92.96 % 
+
+
+ Material: liquidHydrogen    density: 70.660 mg/cm3  RadL:   8.940 m    Nucl.Int.Length:   5.003 m    Imean:  19.200 eV 
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material:   Ar:CO2    density:  1.822 mg/cm3  RadL: 119.545 m    Nucl.Int.Length: 603.417 m    Imean: 157.777 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Argon (Ar)   Z = 18.0   N =  39.9   A =  39.95 g/mole
+         --->  Isotope:  Ar36   Z = 18   N =  36   A =  35.97 g/mole   abundance:   0.34 %
+         --->  Isotope:  Ar38   Z = 18   N =  38   A =  37.96 g/mole   abundance:   0.06 %
+         --->  Isotope:  Ar40   Z = 18   N =  40   A =  39.96 g/mole   abundance:  99.60 %
+          ElmMassFraction:  77.65 %  ElmAbundance  56.15 % 
+
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:   5.83 %  ElmAbundance  14.03 % 
+
+   --->  Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+          ElmMassFraction:  16.51 %  ElmAbundance  29.82 % 
+
+
+ Material:      CF4    density:  3.720 mg/cm3  RadL:  91.374 m    Nucl.Int.Length: 245.527 m    Imean: 109.384 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:  13.65 %  ElmAbundance  20.00 % 
+
+   --->  Element: Fluorine (F)   Z =  9.0   N =  19.0   A =  19.00 g/mole
+         --->  Isotope:   F19   Z =  9   N =  19   A =  19.00 g/mole   abundance: 100.00 %
+          ElmMassFraction:  86.35 %  ElmAbundance  80.00 % 
+
+
+ Material:  methane    density:  0.656 kg/m3   RadL: 709.085 m    Nucl.Int.Length: 927.177 m    Imean:  45.542 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:  74.83 %  ElmAbundance  20.00 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:  25.17 %  ElmAbundance  80.00 % 
+
+
+ Material:      P08    density:  1.694 mg/cm3  RadL: 117.529 m    Nucl.Int.Length: 685.285 m    Imean: 177.052 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Argon (Ar)   Z = 18.0   N =  39.9   A =  39.95 g/mole
+         --->  Isotope:  Ar36   Z = 18   N =  36   A =  35.97 g/mole   abundance:   0.34 %
+         --->  Isotope:  Ar38   Z = 18   N =  38   A =  37.96 g/mole   abundance:   0.06 %
+         --->  Isotope:  Ar40   Z = 18   N =  40   A =  39.96 g/mole   abundance:  99.60 %
+          ElmMassFraction:  96.90 %  ElmAbundance  71.55 % 
+
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:   2.32 %  ElmAbundance   5.69 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:   0.78 %  ElmAbundance  22.76 % 
+
+
+ Material: Prop Gas 96% P08 4% CF4    density:  1.775 mg/cm3  RadL: 116.005 m    Nucl.Int.Length: 639.976 m    Imean: 170.053 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Argon (Ar)   Z = 18.0   N =  39.9   A =  39.95 g/mole
+         --->  Isotope:  Ar36   Z = 18   N =  36   A =  35.97 g/mole   abundance:   0.34 %
+         --->  Isotope:  Ar38   Z = 18   N =  38   A =  37.96 g/mole   abundance:   0.06 %
+         --->  Isotope:  Ar40   Z = 18   N =  40   A =  39.96 g/mole   abundance:  99.60 %
+          ElmMassFraction:  89.12 %  ElmAbundance  62.41 % 
+
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:   3.23 %  ElmAbundance   7.52 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:   0.72 %  ElmAbundance  19.86 % 
+
+   --->  Element: Fluorine (F)   Z =  9.0   N =  19.0   A =  19.00 g/mole
+         --->  Isotope:   F19   Z =  9   N =  19   A =  19.00 g/mole   abundance: 100.00 %
+          ElmMassFraction:   6.93 %  ElmAbundance  10.21 % 
+
+
+ Material:   Carbon    density:  1.802 g/cm3   RadL:  23.693 cm   Nucl.Int.Length:  44.504 cm   Imean:  81.000 eV 
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material: Tungsten    density: 19.250 g/cm3   RadL:   3.598 mm   Nucl.Int.Length:  10.332 cm   Imean: 718.000 eV 
+   --->  Element: Tungsten (W)   Z = 73.0   N = 183.8   A = 183.84 g/mole
+         --->  Isotope:  W180   Z = 73   N = 180   A = 179.95 g/mole   abundance:   0.01 %
+         --->  Isotope:  W181   Z = 73   N = 181   A = 180.95 g/mole   abundance:  99.99 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material:   Vacuum    density:  0.000 kg/m3   RadL: 372415153.926 km   Nucl.Int.Length: 850193090.024 km   Imean:  84.195 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Nitrogen (N)   Z =  7.0   N =  14.0   A =  14.00 g/mole
+         --->  Isotope:   N14   Z =  7   N =  14   A =  14.00 g/mole   abundance:  99.63 %
+         --->  Isotope:   N15   Z =  7   N =  15   A =  15.00 g/mole   abundance:   0.37 %
+          ElmMassFraction:  82.05 %  ElmAbundance  83.93 % 
+
+   --->  Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+          ElmMassFraction:  17.95 %  ElmAbundance  16.07 % 
+
+
+ Material:    Paper    density:  1.420 g/cm3   RadL:  27.724 cm   Nucl.Int.Length:  54.113 cm   Imean:  72.528 eV 
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:  50.50 %  ElmAbundance  31.54 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:   6.50 %  ElmAbundance  48.27 % 
+
+   --->  Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+          ElmMassFraction:  42.50 %  ElmAbundance  19.92 % 
+
+   --->  Element: Nitrogen (N)   Z =  7.0   N =  14.0   A =  14.00 g/mole
+         --->  Isotope:   N14   Z =  7   N =  14   A =  14.00 g/mole   abundance:  99.63 %
+         --->  Isotope:   N15   Z =  7   N =  15   A =  15.00 g/mole   abundance:   0.37 %
+          ElmMassFraction:   0.50 %  ElmAbundance   0.27 % 
+
+
+ Material: Titanium    density:  4.540 g/cm3   RadL:   3.560 cm   Nucl.Int.Length:  27.940 cm   Imean: 233.000 eV 
+   --->  Element: Titanium (Ti)   Z = 22.0   N =  47.9   A =  47.87 g/mole
+         --->  Isotope:  Ti46   Z = 22   N =  46   A =  45.95 g/mole   abundance:   8.25 %
+         --->  Isotope:  Ti47   Z = 22   N =  47   A =  46.95 g/mole   abundance:   7.44 %
+         --->  Isotope:  Ti48   Z = 22   N =  48   A =  47.95 g/mole   abundance:  73.72 %
+         --->  Isotope:  Ti49   Z = 22   N =  49   A =  48.95 g/mole   abundance:   5.41 %
+         --->  Isotope:  Ti50   Z = 22   N =  50   A =  49.94 g/mole   abundance:   5.18 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material:    Mylar    density:  1.400 g/cm3   RadL:  28.537 cm   Nucl.Int.Length:  55.993 cm   Imean:  75.984 eV 
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:  62.50 %  ElmAbundance  45.49 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:   4.20 %  ElmAbundance  36.32 % 
+
+   --->  Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+          ElmMassFraction:  33.30 %  ElmAbundance  18.19 % 
+
+
+ Material:   Helium    density:  0.166 kg/m3   RadL:   5.682 km   Nucl.Int.Length:   3.349 km   Imean:  41.800 eV   temperature: 273.15 K  pressure:   1.00 atm
+   --->  Element: Helium (He)   Z =  2.0   N =   4.0   A =   4.00 g/mole
+         --->  Isotope:   He3   Z =  2   N =   3   A =   3.02 g/mole   abundance:   0.00 %
+         --->  Isotope:   He4   Z =  2   N =   4   A =   4.00 g/mole   abundance: 100.00 %
+          ElmMassFraction: 100.00 %  ElmAbundance 100.00 % 
+
+
+ Material:   Kapton    density:  1.420 g/cm3   RadL:  28.574 cm   Nucl.Int.Length:  55.870 cm   Imean:  77.833 eV 
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:   2.64 %  ElmAbundance  25.60 % 
+
+   --->  Element: Carbon (C)   Z =  6.0   N =  12.0   A =  12.01 g/mole
+         --->  Isotope:   C12   Z =  6   N =  12   A =  12.00 g/mole   abundance:  98.93 %
+         --->  Isotope:   C13   Z =  6   N =  13   A =  13.00 g/mole   abundance:   1.07 %
+          ElmMassFraction:  69.11 %  ElmAbundance  56.44 % 
+
+   --->  Element: Nitrogen (N)   Z =  7.0   N =  14.0   A =  14.00 g/mole
+         --->  Isotope:   N14   Z =  7   N =  14   A =  14.00 g/mole   abundance:  99.63 %
+         --->  Isotope:   N15   Z =  7   N =  15   A =  15.00 g/mole   abundance:   0.37 %
+          ElmMassFraction:   7.33 %  ElmAbundance   5.13 % 
+
+   --->  Element: Oxygen (O)   Z =  8.0   N =  16.0   A =  16.00 g/mole
+         --->  Isotope:   O16   Z =  8   N =  16   A =  15.99 g/mole   abundance:  99.76 %
+         --->  Isotope:   O17   Z =  8   N =  17   A =  17.00 g/mole   abundance:   0.04 %
+         --->  Isotope:   O18   Z =  8   N =  18   A =  18.00 g/mole   abundance:   0.20 %
+          ElmMassFraction:  20.92 %  ElmAbundance  12.83 % 
+
+
+ Material:  Ammonia    density: 917.000 mg/cm3  RadL:  44.570 cm   Nucl.Int.Length:  73.790 cm   Imean:  53.047 eV 
+   --->  Element: Nitrogen (N)   Z =  7.0   N =  14.0   A =  14.00 g/mole
+         --->  Isotope:   N14   Z =  7   N =  14   A =  14.00 g/mole   abundance:  99.63 %
+         --->  Isotope:   N15   Z =  7   N =  15   A =  15.00 g/mole   abundance:   0.37 %
+          ElmMassFraction:  82.21 %  ElmAbundance  25.00 % 
+
+   --->  Element: Hydrogen (H)   Z =  1.0   N =   1.0   A =   1.01 g/mole
+         --->  Isotope:    H1   Z =  1   N =   1   A =   1.01 g/mole   abundance:  99.99 %
+         --->  Isotope:    H2   Z =  1   N =   2   A =   2.01 g/mole   abundance:   0.01 %
+          ElmMassFraction:  17.79 %  ElmAbundance  75.00 % 
+
+
+ Material: Stainless Steel    density:  7.740 g/cm3   RadL:   1.804 cm   Nucl.Int.Length:  17.209 cm   Imean: 282.385 eV 
+   --->  Element: Iron (Fe)   Z = 26.0   N =  55.8   A =  55.84 g/mole
+         --->  Isotope:  Fe54   Z = 26   N =  54   A =  53.94 g/mole   abundance:   5.84 %
+         --->  Isotope:  Fe56   Z = 26   N =  56   A =  55.93 g/mole   abundance:  91.75 %
+         --->  Isotope:  Fe57   Z = 26   N =  57   A =  56.94 g/mole   abundance:   2.12 %
+         --->  Isotope:  Fe58   Z = 26   N =  58   A =  57.93 g/mole   abundance:   0.28 %
+          ElmMassFraction:  88.00 %  ElmAbundance  87.24 % 
+
+   --->  Element: Chromium (Cr)   Z = 24.0   N =  52.1   A =  52.05 g/mole
+         --->  Isotope:  Cr50   Z = 24   N =  50   A =  49.95 g/mole   abundance:   4.34 %
+         --->  Isotope:  Cr52   Z = 24   N =  52   A =  51.94 g/mole   abundance:  83.79 %
+         --->  Isotope:  Cr53   Z = 24   N =  53   A =  52.94 g/mole   abundance:   9.50 %
+         --->  Isotope:  Cr54   Z = 24   N =  54   A =  53.94 g/mole   abundance:   2.37 %
+          ElmMassFraction:  12.00 %  ElmAbundance  12.76 % 
+
+
+
+Geometry complete!!!
+World_vol is registered to the default region.
+  G4ErrorRunManagerHelper::InitializePhysics 
+List of instantiated particles ============================================
+e+ e- gamma mu+ mu- pi+ pi- proton 
+physicsList->Construct() start.
+ G4Transportation constructor> set fShortStepOptimisation to false
+0x8988ea0G4ErrorPhysicsList:: particle process manager e+ = 0xc51f5f0
+0xb25dbb0G4ErrorPhysicsList:: particle process manager e- = 0x30b922490
+0x722c160G4ErrorPhysicsList:: particle process manager gamma = 0xad10590
+0x306df68a0G4ErrorPhysicsList:: particle process manager mu+ = 0x3045085c0
+0x3074d2c50G4ErrorPhysicsList:: particle process manager mu- = 0xa6cff00
+0x9674010G4ErrorPhysicsList:: particle process manager pi+ = 0x305c445f0
+0x6c27220G4ErrorPhysicsList:: particle process manager pi- = 0x6e71a40
+0x634d760G4ErrorPhysicsList:: particle process manager proton = 0xbaaf8e0
+physicsList->CheckParticleList() start.
+physicsList->setCut() start.
+
+conv:   for  gamma    SubType= 14
+      Lambda table from 1.022 MeV to 10 TeV in 49 bins, spline: 1
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+        BetheHeitler :  Emin=        0 eV    Emax=       80 GeV
+     BetheHeitlerLPM :  Emin=       80 GeV   Emax=       10 TeV
+
+compt:   for  gamma    SubType= 13
+      Lambda table from 100 eV  to 1 MeV in 28 bins, spline: 1
+      LambdaPrime table from 1 MeV to 10 TeV in 49 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+       Klein-Nishina :  Emin=        0 eV    Emax=       10 TeV
+
+phot:   for  gamma    SubType= 12
+      LambdaPrime table from 200 keV to 10 TeV in 54 bins 
+      ===== EM models for the G4Region  DefaultRegionForTheWorld ======
+       PhotoElectric :  Emin=        0 eV    Emax=       10 TeV   AngularGenSauterGavrila
+
+Region <DefaultRegionForTheWorld> --  -- appears in <World> world volume
+ This region is in the mass world.
+ Root logical volume(s) : World_vol 
+ Pointers : G4VUserRegionInformation[0], G4UserLimits[0], G4FastSimulationManager[0], G4UserSteppingAction[0]
+ Materials : Air Iron Aluminum BoratedPolyethylene Concrete Scintillator Ar:CO2 Prop Gas 96% P08 4% CF4 Vacuum Titanium Helium Kapton Tungsten Mylar Paper 
+ Production cuts :   gamma 10000 km      e- 10000 km      e+ 10000 km  proton 10000 km 
+
+Region <DefaultRegionForParallelWorld> --  -- is not associated to any world.
+ Root logical volume(s) : 
+ Pointers : G4VUserRegionInformation[0], G4UserLimits[0], G4FastSimulationManager[0], G4UserSteppingAction[0]
+ Materials : 
+ Production cuts :   gamma 10000 km      e- 10000 km      e+ 10000 km  proton 10000 km 
+
+========= Table of registered couples ==============================
+
+Index : 0     used in the geometry : Yes     recalculation needed : No 
+ Material : Air
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 1     used in the geometry : Yes     recalculation needed : No 
+ Material : Iron
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 2     used in the geometry : Yes     recalculation needed : No 
+ Material : Aluminum
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 3     used in the geometry : Yes     recalculation needed : No 
+ Material : BoratedPolyethylene
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 4     used in the geometry : Yes     recalculation needed : No 
+ Material : Concrete
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 5     used in the geometry : Yes     recalculation needed : No 
+ Material : Scintillator
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 6     used in the geometry : Yes     recalculation needed : No 
+ Material : Ar:CO2
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 7     used in the geometry : Yes     recalculation needed : No 
+ Material : Prop Gas 96% P08 4% CF4
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 8     used in the geometry : Yes     recalculation needed : No 
+ Material : Vacuum
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  990 eV     e-  11.9125 keV    e+  11.5998 keV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 9     used in the geometry : Yes     recalculation needed : No 
+ Material : Titanium
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 10     used in the geometry : Yes     recalculation needed : No 
+ Material : Helium
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 11     used in the geometry : Yes     recalculation needed : No 
+ Material : Kapton
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 12     used in the geometry : Yes     recalculation needed : No 
+ Material : Tungsten
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 13     used in the geometry : Yes     recalculation needed : No 
+ Material : Mylar
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+Index : 14     used in the geometry : Yes     recalculation needed : No 
+ Material : Paper
+ Range cuts        :  gamma  10000 km     e-  10000 km     e+  10000 km  proton 10000 km 
+ Energy thresholds :  gamma  10 GeV    e-  10 GeV    e+  10 GeV proton 1 PeV
+ Region(s) which use this couple : 
+    DefaultRegionForTheWorld
+
+====================================================================
+
+Start closing geometry.
+G4GeometryManager::ReportVoxelStats -- Voxel Statistics
+
+    Total memory consumed for geometry optimisation:   51 kByte
+    Total CPU time elapsed for geometry optimisation: 0 seconds
+
+    Voxelisation: top CPU users:
+    Percent   Total CPU    System CPU       Memory  Volume
+    -------   ----------   ----------     --------  ----------
+       0.00         0.00         0.00            6k World_vol
+       0.00         0.00         0.00           41k fmag_vol
+       0.00         0.00         0.00            4k kmag_vol
+
+    Voxelisation: top memory users:
+    Percent     Memory      Heads    Nodes   Pointers    Total CPU    Volume
+    -------   --------     ------   ------   --------   ----------    ----------
+      79.92         41k       131      443       1454         0.00    fmag_vol
+      11.81          6k        18       56        284         0.00    World_vol
+       8.26          4k        13       52        118         0.00    kmag_vol
+No. of events analyzed: 0
+G4EnergyLossForExtrapolator::ComputeElectronDEDX for e-
+G4EnergyLossForExtrapolator::ComputeElectronDEDX for e+
+G4EnergyLossForExtrapolator::ComputeMuonDEDX for mu+
+j= 0  e(MeV)= 1000 dedx(Mev/cm)= 14.352530254458 dedx(Mev/(g/cm2)= 1.8236986112615
+j= 1  e(MeV)= 1070.7857654347 dedx(Mev/cm)= 14.357411889448 dedx(Mev/(g/cm2)= 1.8243188942914
+j= 2  e(MeV)= 1146.5821554575 dedx(Mev/cm)= 14.362623772052 dedx(Mev/(g/cm2)= 1.8249811401043
+j= 3  e(MeV)= 1227.7438509653 dedx(Mev/cm)= 14.368187081214 dedx(Mev/(g/cm2)= 1.8256880397947
+j= 4  e(MeV)= 1314.6506392136 dedx(Mev/cm)= 14.374124183106 dedx(Mev/(g/cm2)= 1.8264424353112
+j= 5  e(MeV)= 1407.7091909895 dedx(Mev/cm)= 14.380458671746 dedx(Mev/(g/cm2)= 1.8272473246186
+j= 6  e(MeV)= 1507.3549635831 dedx(Mev/cm)= 14.387215406652 dedx(Mev/(g/cm2)= 1.8281058664817
+j= 7  e(MeV)= 1614.0542384621 dedx(Mev/cm)= 14.394420546572 dedx(Mev/(g/cm2)= 1.8290213847516
+j= 8  e(MeV)= 1728.3063031847 dedx(Mev/cm)= 14.402101578194 dedx(Mev/(g/cm2)= 1.8299973720134
+j= 9  e(MeV)= 1850.6457877612 dedx(Mev/cm)= 14.410287338564 dedx(Mev/(g/cm2)= 1.8310374924349
+j= 10  e(MeV)= 1981.6451663963 dedx(Mev/cm)= 14.41900802976 dedx(Mev/(g/cm2)= 1.8321455836314
+j= 11  e(MeV)= 2121.9174363195 dedx(Mev/cm)= 14.428295224168 dedx(Mev/(g/cm2)= 1.8333256573358
+j= 12  e(MeV)= 2272.1189862386 dedx(Mev/cm)= 14.43818185847 dedx(Mev/(g/cm2)= 1.8345818986346
+j= 13  e(MeV)= 2432.9526678381 dedx(Mev/cm)= 14.448702214234 dedx(Mev/(g/cm2)= 1.8359186635016
+j= 14  e(MeV)= 2605.1710846974 dedx(Mev/cm)= 14.459891882707 dedx(Mev/(g/cm2)= 1.8373404743246
+j= 15  e(MeV)= 2789.5801140159 dedx(Mev/cm)= 14.471787711161 dedx(Mev/(g/cm2)= 1.838852013088
+j= 16  e(MeV)= 2987.0426776279 dedx(Mev/cm)= 14.484427727848 dedx(Mev/(g/cm2)= 1.8404581118364
+j= 17  e(MeV)= 3198.4827799498 dedx(Mev/cm)= 14.497851042292 dedx(Mev/(g/cm2)= 1.8421637400062
+j= 18  e(MeV)= 3424.8898317581 dedx(Mev/cm)= 14.512097717385 dedx(Mev/(g/cm2)= 1.843973988173
+j= 19  e(MeV)= 3667.3232800285 dedx(Mev/cm)= 14.527208609429 dedx(Mev/(g/cm2)= 1.8458940477268
+j= 20  e(MeV)= 3926.9175655017 dedx(Mev/cm)= 14.543225172002 dedx(Mev/(g/cm2)= 1.8479291859501
+j= 21  e(MeV)= 4204.8874311746 dedx(Mev/cm)= 14.560189219266 dedx(Mev/(g/cm2)= 1.8500847159429
+j= 22  e(MeV)= 4502.5336065569 dedx(Mev/cm)= 14.578142644176 dedx(Mev/(g/cm2)= 1.8523659608171
+j= 23  e(MeV)= 4821.2488942923 dedx(Mev/cm)= 14.597127086912 dedx(Mev/(g/cm2)= 1.8547782115659
+j= 24  e(MeV)= 5162.5246876258 dedx(Mev/cm)= 14.617183548896 dedx(Mev/(g/cm2)= 1.8573266780188
+j= 25  e(MeV)= 5527.9579492148 dedx(Mev/cm)= 14.638351947912 dedx(Mev/(g/cm2)= 1.8600164323132
+j= 26  e(MeV)= 5919.2586839406 dedx(Mev/cm)= 14.660670610247 dedx(Mev/(g/cm2)= 1.8628523443638
+j= 27  e(MeV)= 6338.2579406891 dedx(Mev/cm)= 14.684175696454 dedx(Mev/(g/cm2)= 1.8658390088971
+j= 28  e(MeV)= 6786.9163805432 dedx(Mev/cm)= 14.708900558369 dedx(Mev/(g/cm2)= 1.8689806637509
+j= 29  e(MeV)= 7267.333451481 dedx(Mev/cm)= 14.734875026535 dedx(Mev/(g/cm2)= 1.8722810993315
+j= 30  e(MeV)= 7781.757212513 dedx(Mev/cm)= 14.762124629306 dedx(Mev/(g/cm2)= 1.875743559389
+j= 31  e(MeV)= 8332.5948532275 dedx(Mev/cm)= 14.790669747731 dedx(Mev/(g/cm2)= 1.8793706336335
+j= 32  e(MeV)= 8922.4239579702 dedx(Mev/cm)= 14.820524714105 dedx(Mev/(g/cm2)= 1.8831641431925
+j= 33  e(MeV)= 9554.0045673677 dedx(Mev/cm)= 14.85169686694 dedx(Mev/(g/cm2)= 1.887125020531
+j= 34  e(MeV)= 10230.292093635 dedx(Mev/cm)= 14.884185581356 dedx(Mev/(g/cm2)= 1.8912531862489
+j= 35  e(MeV)= 10954.451150103 dedx(Mev/cm)= 14.917981301741 dedx(Mev/(g/cm2)= 1.8955474261662
+j= 36  e(MeV)= 11729.87035968 dedx(Mev/cm)= 14.953064613315 dedx(Mev/(g/cm2)= 1.9000052733514
+j= 37  e(MeV)= 12560.178211539 dedx(Mev/cm)= 14.989405401237 dedx(Mev/(g/cm2)= 1.9046229012742
+j= 38  e(MeV)= 13449.260040239 dedx(Mev/cm)= 15.026962160495 dedx(Mev/(g/cm2)= 1.9093950361165
+j= 39  e(MeV)= 14401.276206717 dedx(Mev/cm)= 15.065681537305 dedx(Mev/(g/cm2)= 1.9143148985008
+j= 40  e(MeV)= 15420.681566246 dedx(Mev/cm)= 15.10549820344 dedx(Mev/(g/cm2)= 1.9193741875215
+j= 41  e(MeV)= 16512.246314437 dedx(Mev/cm)= 15.146335188984 dedx(Mev/(g/cm2)= 1.9245631230265
+j= 42  e(MeV)= 17681.07830885 dedx(Mev/cm)= 15.188104826567 dedx(Mev/(g/cm2)= 1.9298705655961
+j= 43  e(MeV)= 18932.646970652 dedx(Mev/cm)= 15.230710490876 dedx(Mev/(g/cm2)= 1.9352842375726
+j= 44  e(MeV)= 20272.808878174 dedx(Mev/cm)= 15.274049350596 dedx(Mev/(g/cm2)= 1.9407910727357
+j= 45  e(MeV)= 21707.835172126 dedx(Mev/cm)= 15.31801638461 dedx(Mev/(g/cm2)= 1.9463777266184
+j= 46  e(MeV)= 23244.440900715 dedx(Mev/cm)= 15.362509948004 dedx(Mev/(g/cm2)= 1.9520312837497
+j= 47  e(MeV)= 24889.816441973 dedx(Mev/cm)= 15.407439202646 dedx(Mev/(g/cm2)= 1.957740201818
+j= 48  e(MeV)= 26651.661150346 dedx(Mev/cm)= 15.452733746149 dedx(Mev/(g/cm2)= 1.9634955351717
+j= 49  e(MeV)= 28538.219384979 dedx(Mev/cm)= 15.498355773523 dedx(Mev/(g/cm2)= 1.9692924801348
+j= 50  e(MeV)= 30558.319088287 dedx(Mev/cm)= 15.544315075316 dedx(Mev/(g/cm2)= 1.9751322807391
+j= 51  e(MeV)= 32721.413095348 dedx(Mev/cm)= 15.590687096623 dedx(Mev/(g/cm2)= 1.9810245233863
+j= 52  e(MeV)= 35037.623367406 dedx(Mev/cm)= 15.637634127424 dedx(Mev/(g/cm2)= 1.9869898293885
+j= 53  e(MeV)= 37517.78835648 dedx(Mev/cm)= 15.68542943 dedx(Mev/(g/cm2)= 1.9930629207103
+j= 54  e(MeV)= 40173.513722709 dedx(Mev/cm)= 15.734483683148 dedx(Mev/(g/cm2)= 1.9992959800911
+j= 55  e(MeV)= 43017.226641771 dedx(Mev/cm)= 15.785372464844 dedx(Mev/(g/cm2)= 2.0057621431204
+j= 56  e(MeV)= 46062.233956485 dedx(Mev/cm)= 15.8388625077 dedx(Mev/(g/cm2)= 2.0125588343757
+j= 57  e(MeV)= 49322.784444726 dedx(Mev/cm)= 15.895933010676 dedx(Mev/(g/cm2)= 2.0198104753879
+j= 58  e(MeV)= 52814.135495015 dedx(Mev/cm)= 15.957786192878 dedx(Mev/(g/cm2)= 2.0276698256546
+j= 59  e(MeV)= 56552.6245018 dedx(Mev/cm)= 16.025838280344 dedx(Mev/(g/cm2)= 2.0363168373804
+j= 60  e(MeV)= 60555.745314499 dedx(Mev/cm)= 16.101677884613 dedx(Mev/(g/cm2)= 2.0459533668656
+j= 61  e(MeV)= 64842.230098052 dedx(Mev/cm)= 16.18697280155 dedx(Mev/(g/cm2)= 2.0567913319357
+j= 62  e(MeV)= 69432.136988034 dedx(Mev/cm)= 16.283298007655 dedx(Mev/(g/cm2)= 2.0690308563603
+j= 63  e(MeV)= 74346.943950496 dedx(Mev/cm)= 16.391846219136 dedx(Mev/(g/cm2)= 2.082823492155
+j= 64  e(MeV)= 79609.64928576 dedx(Mev/cm)= 16.512966676728 dedx(Mev/(g/cm2)= 2.0982136154566
+j= 65  e(MeV)= 85244.879246438 dedx(Mev/cm)= 16.645456309749 dedx(Mev/(g/cm2)= 2.1150483585621
+j= 66  e(MeV)= 91279.003273283 dedx(Mev/cm)= 16.785498082756 dedx(Mev/(g/cm2)= 2.1328427113642
+j= 67  e(MeV)= 97740.257388096 dedx(Mev/cm)= 16.925101416209 dedx(Mev/(g/cm2)= 2.1505813540169
+j= 68  e(MeV)= 104658.87632109 dedx(Mev/cm)= 17.049845461738 dedx(Mev/(g/cm2)= 2.1664319070944
+j= 69  e(MeV)= 112067.23499101 dedx(Mev/cm)= 17.135652848377 dedx(Mev/(g/cm2)= 2.1773349889256
+j= 70  e(MeV)= 120000 dedx(Mev/cm)= 17.144222826692 dedx(Mev/(g/cm2)= 2.1784239298492
+G4EnergyLossForExtrapolator::ComputeProtonDEDX for proton
+G4EnergyLossForExtrapolator::ComputeProtonDEDX for e-
+No. of events analyzed: 1000
+No. of events analyzed: 2000
+No. of events analyzed: 3000
+No. of events analyzed: 4000
+No. of events analyzed: 5000
+No. of events analyzed: 6000
+No. of events analyzed: 7000
+No. of events analyzed: 8000
+No. of events analyzed: 9000
+No. of events analyzed: 10000
+No. of events analyzed: 11000
+No. of events analyzed: 12000
+No. of events analyzed: 13000
+No. of events analyzed: 14000
+No. of events analyzed: 15000
+No. of events analyzed: 16000
+No. of events analyzed: 17000
+No. of events analyzed: 18000
+No. of events analyzed: 19000
+No. of events analyzed: 20000
+No. of events analyzed: 21000
+No. of events analyzed: 22000
+No. of events analyzed: 23000
+No. of events analyzed: 24000
+No. of events analyzed: 25000
+No. of events analyzed: 26000
+No. of events analyzed: 27000
+No. of events analyzed: 28000
+No. of events analyzed: 29000
+No. of events analyzed: 30000
+No. of events analyzed: 31000
+No. of events analyzed: 32000
+No. of events analyzed: 33000
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+No. of events analyzed: 34000
+No. of events analyzed: 35000
+No. of events analyzed: 36000
+No. of events analyzed: 37000
+No. of events analyzed: 38000
+No. of events analyzed: 39000
+No. of events analyzed: 40000
+No. of events analyzed: 41000
+No. of events analyzed: 42000
+No. of events analyzed: 43000
+No. of events analyzed: 44000
+No. of events analyzed: 45000
+No. of events analyzed: 46000
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+No. of events analyzed: 47000
+No. of events analyzed: 48000
+No. of events analyzed: 49000
+No. of events analyzed: 50000
+No. of events analyzed: 51000
+No. of events analyzed: 52000
+No. of events analyzed: 53000
+No. of events analyzed: 54000
+No. of events analyzed: 55000
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+No. of events analyzed: 56000
+No. of events analyzed: 57000
+No. of events analyzed: 58000
+No. of events analyzed: 59000
+No. of events analyzed: 60000
+No. of events analyzed: 61000
+No. of events analyzed: 62000
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+No. of events analyzed: 63000
+No. of events analyzed: 64000
+No. of events analyzed: 65000
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+No. of events analyzed: 66000
+No. of events analyzed: 67000
+No. of events analyzed: 68000
+No. of events analyzed: 69000
+No. of events analyzed: 70000
+No. of events analyzed: 71000
+No. of events analyzed: 72000
+No. of events analyzed: 73000
+No. of events analyzed: 74000
+
+================ Vertexing Ended, CPU time taken in sec: ===791.953
+
+
+======================== Vertexing Starts ================ 
+Mixflag: 1
+No. of events analyzed: 0
+No. of events analyzed: 1000
+No. of events analyzed: 2000
+No. of events analyzed: 3000
+No. of events analyzed: 4000
+No. of events analyzed: 5000
+No. of events analyzed: 6000
+No. of events analyzed: 7000
+No. of events analyzed: 8000
+No. of events analyzed: 9000
+No. of events analyzed: 10000
+No. of events analyzed: 11000
+No. of events analyzed: 12000
+No. of events analyzed: 13000
+No. of events analyzed: 14000
+No. of events analyzed: 15000
+No. of events analyzed: 16000
+No. of events analyzed: 17000
+No. of events analyzed: 18000
+No. of events analyzed: 19000
+No. of events analyzed: 20000
+No. of events analyzed: 21000
+No. of events analyzed: 22000
+No. of events analyzed: 23000
+No. of events analyzed: 24000
+No. of events analyzed: 25000
+No. of events analyzed: 26000
+No. of events analyzed: 27000
+No. of events analyzed: 28000
+No. of events analyzed: 29000
+No. of events analyzed: 30000
+No. of events analyzed: 31000
+No. of events analyzed: 32000
+No. of events analyzed: 33000
+No. of events analyzed: 34000
+No. of events analyzed: 35000
+No. of events analyzed: 36000
+No. of events analyzed: 37000
+No. of events analyzed: 38000
+No. of events analyzed: 39000
+No. of events analyzed: 40000
+No. of events analyzed: 41000
+No. of events analyzed: 42000
+No. of events analyzed: 43000
+No. of events analyzed: 44000
+No. of events analyzed: 45000
+No. of events analyzed: 46000
+No. of events analyzed: 47000
+No. of events analyzed: 48000
+No. of events analyzed: 49000
+No. of events analyzed: 50000
+No. of events analyzed: 51000
+No. of events analyzed: 52000
+No. of events analyzed: 53000
+No. of events analyzed: 54000
+No. of events analyzed: 55000
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+No. of events analyzed: 56000
+No. of events analyzed: 57000
+No. of events analyzed: 58000
+No. of events analyzed: 59000
+No. of events analyzed: 60000
+No. of events analyzed: 61000
+No. of events analyzed: 62000
+No. of events analyzed: 63000
+No. of events analyzed: 64000
+No. of events analyzed: 65000
+No. of events analyzed: 66000
+No. of events analyzed: 67000
+No. of events analyzed: 68000
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+ERROR - G4ErrorPropagator:MakeOneStep()
+        Error returned: 4
+        Geant4 tracking will be stopped !
+No. of events analyzed: 69000
+No. of events analyzed: 70000
+No. of events analyzed: 71000
+No. of events analyzed: 72000
+No. of events analyzed: 73000
+No. of events analyzed: 74000
+
+================ Vertexing Ended, CPU time taken in sec: ===447.734
+
+(int) 0
+WARNING - Attempt to delete the physical volume store while geometry closed !
+WARNING - Attempt to delete the logical volume store while geometry closed !
+WARNING - Attempt to delete the solid store while geometry closed !
+WARNING - Attempt to delete the region store while geometry closed !
+
+real	26m41.758s
+user	22m11.527s
+sys	0m13.774s
+exec-step1-sub.sh finished!
