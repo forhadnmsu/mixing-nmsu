@@ -104,7 +104,6 @@ void AnaSortMixVertex::Analyze(const std::string fn_raw, const std::string fn_re
 
     if (!m_rec) m_rec = new SRecEvent();
     if (!m_org) m_org = new SRawEvent();
-    m_raw = m_org;  // alias so GetRawEvent() still works
 
     tree_rec->SetBranchAddress("orgEvent", &m_org);
     tree_rec->SetBranchAddress("recEvent", &m_rec);
@@ -419,7 +418,7 @@ void AnaSortMixVertex::MixTracks(TTree* sorted_tree1)
       ///	
       ///====== Get -ve tracks from (i+1)th event
       ///
-      sorted_tree1->GetEntry(i_evt+1);
+      sorted_tree1->GetEntry(i_evt+2);
       minus_fpga1 = fpga1_;
       minus_occuD1 = occuD1_;
       minus_occuD2 = occuD2_;
