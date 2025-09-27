@@ -18,7 +18,17 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
   //if(!m_dir_out) cout<<"No output directory found"<<endl;
   std::string fout_name = m_dir_out + Form("/result_run%i.root", run_id);
   TFile* fout = new TFile(fout_name.c_str(), "recreate");
+  //TFile* fout = new TFile(fout_name.c_str(), "RECREATE", "", 0); // 0 = no compression
   //TFile* fout = new TFile (Form("result_run%i.root",run_id),"recreate");
+
+
+  if (!file_in || file_in->IsZombie()) {
+    std::cout << "Skipping run " << run_id << ": Input file invalid (zombie/corrupted)." << std::endl;
+    if (file_in) { file_in->Close(); delete file_in; }
+    return;  // Early exit: Skip analysis
+  }
+
+
   TTree* result= new TTree("result", "The tree for final results");
 
   /// Run and event level info
@@ -30,53 +40,53 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
   result->Branch("D3", &D3, "D3/I"); ///DC occupancy at st. 3
   result->Branch("occuD3m", &occuD3m, "occuD3m/I"); ///DC occupancy at st. 3m
   result->Branch("occuD3p", &occuD3p, "occuD3p/I"); ///DC occupancy at st. 3p
-  result->Branch("rfp00c", &rfp00c, "rfp00c/f"); ///Pedestal corrected QIE count corresponding to triggered bucket
-  result->Branch("pot_p00", &pot_p00, "pot_p00/f"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
-  result->Branch("liveP", &liveP, "liveP/f");
+  result->Branch("rfp00c", &rfp00c, "rfp00c/d"); ///Pedestal corrected QIE count corresponding to triggered bucket
+  result->Branch("pot_p00", &pot_p00, "pot_p00/d"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
+  result->Branch("liveP", &liveP, "liveP/d");
   result->Branch("targetPos", &targetPos, "targetPos/I"); /// Position of target
 
 
   ///Dimuon level info
-  result->Branch("mass", &mass, "mass/f");
-  result->Branch("costh", &costh, "costh/f");
-  result->Branch("phi", &phi, "phi/f");
-  result->Branch("pT", &pT, "pT/f");
-  result->Branch("xF", &xF, "xF/f");
-  result->Branch("xT", &xT, "xT/f");
-  result->Branch("xB", &xB, "xB/f");
+  result->Branch("mass", &mass, "mass/d");
+  result->Branch("costh", &costh, "costh/d");
+  result->Branch("phi", &phi, "phi/d");
+  result->Branch("pT", &pT, "pT/d");
+  result->Branch("xF", &xF, "xF/d");
+  result->Branch("xT", &xT, "xT/d");
+  result->Branch("xB", &xB, "xB/d");
 
-  result->Branch("dpx", &dpx, "dpx/f");
-  result->Branch("dpy", &dpy, "dpy/f");
-  result->Branch("dpz", &dpz, "dpz/f");
-  result->Branch("dx", &dx, "dx/f");
-  result->Branch("dy", &dy, "dy/f");
-  result->Branch("dz", &dz, "dz/f");
-  result->Branch("chisq_upstream", &chisq_upstream, "chisq_upstream/f");
-  result->Branch("chisq_target", &chisq_target, "chisq_target/f");
-  result->Branch("chisq_dump", &chisq_dump, "chisq_dump/f");
-  result->Branch("chisq_dimuon", &chisq_dimuon, "chisq_dimuon/f");
+  result->Branch("dpx", &dpx, "dpx/d");
+  result->Branch("dpy", &dpy, "dpy/d");
+  result->Branch("dpz", &dpz, "dpz/d");
+  result->Branch("dx", &dx, "dx/d");
+  result->Branch("dy", &dy, "dy/d");
+  result->Branch("dz", &dz, "dz/d");
+  result->Branch("chisq_upstream", &chisq_upstream, "chisq_upstream/d");
+  result->Branch("chisq_target", &chisq_target, "chisq_target/d");
+  result->Branch("chisq_dump", &chisq_dump, "chisq_dump/d");
+  result->Branch("chisq_dimuon", &chisq_dimuon, "chisq_dimuon/d");
   ///Trk level info
 
-  result->Branch("px1_st1", &px1_st1, "px1_st1/f");
-  result->Branch("py1_st1", &py1_st1, "py1_st1/f");
-  result->Branch("pz1_st1", &pz1_st1, "pz1_st1/f");
-  result->Branch("px2_st1", &px2_st1, "px2_st1/f");
-  result->Branch("py2_st1", &py2_st1, "py2_st1/f");
-  result->Branch("pz2_st1", &pz2_st1, "pz2_st1/f");
-  result->Branch("px1_st3", &px1_st3, "px1_st3/f");
-  result->Branch("py1_st3", &py1_st3, "py1_st3/f");
-  result->Branch("pz1_st3", &pz1_st3, "pz1_st3/f");
-  result->Branch("px2_st3", &px2_st3, "px2_st3/f");
-  result->Branch("py2_st3", &py2_st3, "py2_st3/f");
-  result->Branch("pz2_st3", &pz2_st3, "pz2_st3/f");
+  result->Branch("px1_st1", &px1_st1, "px1_st1/d");
+  result->Branch("py1_st1", &py1_st1, "py1_st1/d");
+  result->Branch("pz1_st1", &pz1_st1, "pz1_st1/d");
+  result->Branch("px2_st1", &px2_st1, "px2_st1/d");
+  result->Branch("py2_st1", &py2_st1, "py2_st1/d");
+  result->Branch("pz2_st1", &pz2_st1, "pz2_st1/d");
+  result->Branch("px1_st3", &px1_st3, "px1_st3/d");
+  result->Branch("py1_st3", &py1_st3, "py1_st3/d");
+  result->Branch("pz1_st3", &pz1_st3, "pz1_st3/d");
+  result->Branch("px2_st3", &px2_st3, "px2_st3/d");
+  result->Branch("py2_st3", &py2_st3, "py2_st3/d");
+  result->Branch("pz2_st3", &pz2_st3, "pz2_st3/d");
 
-  result->Branch("x1_t", &x1_t, "x1_t/f");
-  result->Branch("y1_t", &y1_t, "y1_t/f");
-  result->Branch("x1_d", &x1_d, "x1_d/f");
-  result->Branch("y1_d", &y1_d, "y1_d/f");
-  result->Branch("x1_v", &x1_v, "x1_v/f");
-  result->Branch("y1_v", &y1_v, "y1_v/f");
-  result->Branch("z1_v", &z1_v, "z1_v/f");
+  result->Branch("x1_t", &x1_t, "x1_t/d");
+  result->Branch("y1_t", &y1_t, "y1_t/d");
+  result->Branch("x1_d", &x1_d, "x1_d/d");
+  result->Branch("y1_d", &y1_d, "y1_d/d");
+  result->Branch("x1_v", &x1_v, "x1_v/d");
+  result->Branch("y1_v", &y1_v, "y1_v/d");
+  result->Branch("z1_v", &z1_v, "z1_v/d");
 
 
   result->Branch("x1_st1", &x1_st1, "x1_st1/d");
@@ -85,15 +95,15 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
   result->Branch("y1_st3", &y1_st3, "y1_st3/d");
 
 
-  result->Branch("x2_t", &x2_t, "x2_t/f");
-  result->Branch("y2_t", &y2_t, "y2_t/f");
-  result->Branch("x2_d", &x2_d, "x2_d/f");
-  result->Branch("y2_d", &y2_d, "y2_d/f");
-  result->Branch("x2_v", &x2_v, "x2_v/f");
-  result->Branch("y2_v", &y2_v, "y2_v/f");
-  result->Branch("z2_v", &z2_v, "z2_v/f");
+  result->Branch("x2_t", &x2_t, "x2_t/d");
+  result->Branch("y2_t", &y2_t, "y2_t/d");
+  result->Branch("x2_d", &x2_d, "x2_d/d");
+  result->Branch("y2_d", &y2_d, "y2_d/d");
+  result->Branch("x2_v", &x2_v, "x2_v/d");
+  result->Branch("y2_v", &y2_v, "y2_v/d");
+  result->Branch("z2_v", &z2_v, "z2_v/d");
 
-  result->Branch("trackSeparation", &trackSeparation, "trackSeparation/f");
+  result->Branch("trackSeparation", &trackSeparation, "trackSeparation/d");
 
   result->Branch("x2_st1", &x2_st1, "x2_st1/d");
   result->Branch("y2_st1", &y2_st1, "y2_st1/d");
@@ -109,15 +119,15 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
   result->Branch("nHits2St2", &nHits2St2, "nHits2St2/i");
   result->Branch("nHits2St3", &nHits2St3, "nHits2St3/i");
 
-  result->Branch("chisq1", &chisq1, "chisq1/f");
-  result->Branch("chisq1_upstream", &chisq1_upstream, "chisq1_upstream/f");
-  result->Branch("chisq1_target", &chisq1_target, "chisq1_target/f");
-  result->Branch("chisq1_dump", &chisq1_dump, "chisq1_dump/f");
+  result->Branch("chisq1", &chisq1, "chisq1/d");
+  result->Branch("chisq1_upstream", &chisq1_upstream, "chisq1_upstream/d");
+  result->Branch("chisq1_target", &chisq1_target, "chisq1_target/d");
+  result->Branch("chisq1_dump", &chisq1_dump, "chisq1_dump/d");
 
-  result->Branch("chisq2", &chisq2, "chisq2/f");
-  result->Branch("chisq2_upstream", &chisq2_upstream, "chisq2_upstream/f");
-  result->Branch("chisq2_target", &chisq2_target, "chisq2_target/f");
-  result->Branch("chisq2_dump", &chisq2_dump, "chisq2_dump/f");
+  result->Branch("chisq2", &chisq2, "chisq2/d");
+  result->Branch("chisq2_upstream", &chisq2_upstream, "chisq2_upstream/d");
+  result->Branch("chisq2_target", &chisq2_target, "chisq2_target/d");
+  result->Branch("chisq2_dump", &chisq2_dump, "chisq2_dump/d");
 
 
   //----------------------
@@ -140,6 +150,8 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
   for(int i_evt=0;i_evt<unmixed->GetEntries();i_evt++) 
     {
       unmixed->GetEntry(i_evt);
+
+      cout << "runID: "<< rec_unmixed->getRunID() << endl;
 
       if (rec_unmixed->getNDimuons()<1) continue;
 
@@ -237,28 +249,28 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
       trackSeparation=fabs(z1_v -z2_v);
       for (int i =0; i<rec_unmixed->getNDimuons(); i++)
 	{
-    	  SRecDimuon recDimuon = rec_unmixed->getDimuon(i);
+        SRecDimuon recDimuon = rec_unmixed->getDimuon(i);
 
-          dx = recDimuon.vtx.X();
-	  dy = recDimuon.vtx.Y();
-	  dz = recDimuon.vtx.Z();
-	  dpx = recDimuon.p_pos.Vect().X()+recDimuon.p_neg.Vect().X();
-	  dpy = recDimuon.p_pos.Vect().Y()+recDimuon.p_neg.Vect().Y();
-	  dpz = recDimuon.p_pos.Vect().Z()+recDimuon.p_neg.Vect().Z();
+        dx = recDimuon.vtx.X();
+        dy = recDimuon.vtx.Y();
+        dz = recDimuon.vtx.Z();
+        dpx = recDimuon.p_pos.Vect().X()+recDimuon.p_neg.Vect().X();
+        dpy = recDimuon.p_pos.Vect().Y()+recDimuon.p_neg.Vect().Y();
+        dpz = recDimuon.p_pos.Vect().Z()+recDimuon.p_neg.Vect().Z();
 
-          chisq_dimuon = recDimuon.chisq_kf;
-   	  chisq_upstream = recDimuon.chisq_upstream;
-          chisq_target = recDimuon.chisq_target;
-          chisq_dump = recDimuon.chisq_dump;
+        chisq_dimuon = recDimuon.chisq_kf;
+        chisq_upstream = recDimuon.chisq_upstream;
+        chisq_target = recDimuon.chisq_target;
+        chisq_dump = recDimuon.chisq_dump;
 
-       
-          pT = recDimuon.pT;
-          xT = recDimuon.x2;
-	  xB = recDimuon.x1;
-          xF = recDimuon.xF;
- 	  costh = recDimuon.costh;
-	  phi = recDimuon.phi;
-          mass = recDimuon.mass;
+
+        pT = recDimuon.pT;
+        xT = recDimuon.x2;
+        xB = recDimuon.x1;
+        xF = recDimuon.xF;
+        costh = recDimuon.costh;
+        phi = recDimuon.phi;
+        mass = recDimuon.mass;
 	}
       result->Fill(); 
     }
@@ -282,83 +294,83 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
   result_mix->Branch("ptrk_D2", &ptrk_D2, "ptrk_D2/I"); ///DC occupancy at st. 2
   result_mix->Branch("ptrk_occuD3m", &ptrk_occuD3m, "ptrk_occuD3m/I"); ///DC occupancy at st. 3m
   result_mix->Branch("ptrk_occuD3p", &ptrk_occuD3p, "ptrk_occuD3p/I"); ///DC occupancy at st. 3p
-  result_mix->Branch("ptrk_rfp00c", &ptrk_rfp00c, "ptrk_rfp00c/f"); ///Pedestal corrected QIE count corresponding to triggered bucket
-  result_mix->Branch("ptrk_pot_p00", &ptrk_pot_p00, "ptrk_pot_p00/f"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
-  result_mix->Branch("ptrk_liveP", &ptrk_liveP, "ptrk_liveP/f");
+  result_mix->Branch("ptrk_rfp00c", &ptrk_rfp00c, "ptrk_rfp00c/d"); ///Pedestal corrected QIE count corresponding to triggered bucket
+  result_mix->Branch("ptrk_pot_p00", &ptrk_pot_p00, "ptrk_pot_p00/d"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
+  result_mix->Branch("ptrk_liveP", &ptrk_liveP, "ptrk_liveP/d");
   result_mix->Branch("ptrk_TargetPos", &ptrk_TargetPos, "ptrk_TargetPos/I"); /// Position of target
 
   result_mix->Branch("ntrk_D1", &ntrk_D1, "ntrk_D1/I");///DC occupancy at st. 1
   result_mix->Branch("ntrk_D2", &ntrk_D2, "ntrk_D2/I"); ///DC occupancy at st. 2
   result_mix->Branch("ntrk_occuD3m", &ntrk_occuD3m, "ntrk_occuD3m/I"); ///DC occupancy at st. 3m
   result_mix->Branch("ntrk_occuD3p", &ntrk_occuD3p, "ntrk_occuD3p/I"); ///DC occupancy at st. 3p
-  result_mix->Branch("ntrk_rfp00c", &ntrk_rfp00c, "ntrk_rfp00c/f"); ///Pedestal corrected QIE count corresponding to triggered bucket
-  result_mix->Branch("ntrk_pot_p00", &ntrk_pot_p00, "ntrk_pot_p00/f"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
-  result_mix->Branch("ntrk_liveP", &ntrk_liveP, "ntrk_liveP/f");
+  result_mix->Branch("ntrk_rfp00c", &ntrk_rfp00c, "ntrk_rfp00c/d"); ///Pedestal corrected QIE count corresponding to triggered bucket
+  result_mix->Branch("ntrk_pot_p00", &ntrk_pot_p00, "ntrk_pot_p00/d"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
+  result_mix->Branch("ntrk_liveP", &ntrk_liveP, "ntrk_liveP/d");
   result_mix->Branch("ntrk_TargetPos", &ntrk_TargetPos, "ntrk_TargetPos/I"); /// Position of target
 
-  result_mix->Branch("pot_p00", &pot_p00, "pot_p00/f"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
+  result_mix->Branch("pot_p00", &pot_p00, "pot_p00/d"); /// Proton number corresponding to triggered bucket (obtained from rfp00c)
 
   ///Dimuon level info
-  result_mix->Branch("mass", &mass, "mass/f");
-  result_mix->Branch("costh", &costh, "costh/f");
-  result_mix->Branch("phi", &phi, "phi/f");
-  result_mix->Branch("pT", &pT, "pT/f");
-  result_mix->Branch("xF", &xF, "xF/f");
-  result_mix->Branch("xT", &xT, "xT/f");
-  result_mix->Branch("xB", &xB, "xB/f");
-  result_mix->Branch("dpx", &dpx, "dpx/f");
-  result_mix->Branch("dpy", &dpy, "dpy/f");
-  result_mix->Branch("dpz", &dpz, "dpz/f");
+  result_mix->Branch("mass", &mass, "mass/d");
+  result_mix->Branch("costh", &costh, "costh/d");
+  result_mix->Branch("phi", &phi, "phi/d");
+  result_mix->Branch("pT", &pT, "pT/d");
+  result_mix->Branch("xF", &xF, "xF/d");
+  result_mix->Branch("xT", &xT, "xT/d");
+  result_mix->Branch("xB", &xB, "xB/d");
+  result_mix->Branch("dpx", &dpx, "dpx/d");
+  result_mix->Branch("dpy", &dpy, "dpy/d");
+  result_mix->Branch("dpz", &dpz, "dpz/d");
 
-  result_mix->Branch("dx", &dx, "dx/f");
-  result_mix->Branch("dy", &dy, "dy/f");
-  result_mix->Branch("dz", &dz, "dz/f");
+  result_mix->Branch("dx", &dx, "dx/d");
+  result_mix->Branch("dy", &dy, "dy/d");
+  result_mix->Branch("dz", &dz, "dz/d");
 
-  result_mix->Branch("chisq_upstream", &chisq_upstream, "chisq_upstream/f");
-  result_mix->Branch("chisq_target", &chisq_target, "chisq_target/f");
-  result_mix->Branch("chisq_dump", &chisq_dump, "chisq_dump/f");
-  result_mix->Branch("chisq_dimuon", &chisq_dimuon, "chisq_dimuon/f");
+  result_mix->Branch("chisq_upstream", &chisq_upstream, "chisq_upstream/d");
+  result_mix->Branch("chisq_target", &chisq_target, "chisq_target/d");
+  result_mix->Branch("chisq_dump", &chisq_dump, "chisq_dump/d");
+  result_mix->Branch("chisq_dimuon", &chisq_dimuon, "chisq_dimuon/d");
   ///Trk level info
-  result_mix->Branch("px1_st1", &px1_st1, "px1_st1/f");
-  result_mix->Branch("py1_st1", &py1_st1, "py1_st1/f");
-  result_mix->Branch("pz1_st1", &pz1_st1, "pz1_st1/f");
-  result_mix->Branch("px2_st1", &px2_st1, "px2_st1/f");
-  result_mix->Branch("py2_st1", &py2_st1, "py2_st1/f");
-  result_mix->Branch("pz2_st1", &pz2_st1, "pz2_st1/f");
-  result_mix->Branch("px1_st3", &px1_st3, "px1_st3/f");
-  result_mix->Branch("py1_st3", &py1_st3, "py1_st3/f");
-  result_mix->Branch("pz1_st3", &pz1_st3, "pz1_st3/f");
-  result_mix->Branch("px2_st3", &px2_st3, "px2_st3/f");
-  result_mix->Branch("py2_st3", &py2_st3, "py2_st3/f");
-  result_mix->Branch("pz2_st3", &pz2_st3, "pz2_st3/f");
+  result_mix->Branch("px1_st1", &px1_st1, "px1_st1/d");
+  result_mix->Branch("py1_st1", &py1_st1, "py1_st1/d");
+  result_mix->Branch("pz1_st1", &pz1_st1, "pz1_st1/d");
+  result_mix->Branch("px2_st1", &px2_st1, "px2_st1/d");
+  result_mix->Branch("py2_st1", &py2_st1, "py2_st1/d");
+  result_mix->Branch("pz2_st1", &pz2_st1, "pz2_st1/d");
+  result_mix->Branch("px1_st3", &px1_st3, "px1_st3/d");
+  result_mix->Branch("py1_st3", &py1_st3, "py1_st3/d");
+  result_mix->Branch("pz1_st3", &pz1_st3, "pz1_st3/d");
+  result_mix->Branch("px2_st3", &px2_st3, "px2_st3/d");
+  result_mix->Branch("py2_st3", &py2_st3, "py2_st3/d");
+  result_mix->Branch("pz2_st3", &pz2_st3, "pz2_st3/d");
 
-  result_mix->Branch("x1_t", &x1_t, "x1_t/f");
-  result_mix->Branch("y1_t", &y1_t, "y1_t/f");
-  result_mix->Branch("x1_d", &x1_d, "x1_d/f");
-  result_mix->Branch("y1_d", &y1_d, "y1_d/f");
-  result_mix->Branch("x1_v", &x1_v, "x1_v/f");
-  result_mix->Branch("y1_v", &y1_v, "y1_v/f");
-  result_mix->Branch("z1_v", &z1_v, "z1_v/f");
+  result_mix->Branch("x1_t", &x1_t, "x1_t/d");
+  result_mix->Branch("y1_t", &y1_t, "y1_t/d");
+  result_mix->Branch("x1_d", &x1_d, "x1_d/d");
+  result_mix->Branch("y1_d", &y1_d, "y1_d/d");
+  result_mix->Branch("x1_v", &x1_v, "x1_v/d");
+  result_mix->Branch("y1_v", &y1_v, "y1_v/d");
+  result_mix->Branch("z1_v", &z1_v, "z1_v/d");
 
   result_mix->Branch("x1_st1", &x1_st1, "x1_st1/d");
   result_mix->Branch("y1_st1", &y1_st1, "y1_st1/d");
   result_mix->Branch("x1_st3", &x1_st3, "x1_st3/d");
   result_mix->Branch("y1_st3", &y1_st3, "y1_st3/d");
 
-  result_mix->Branch("x2_t", &x2_t, "x2_t/f");
-  result_mix->Branch("y2_t", &y2_t, "y2_t/f");
-  result_mix->Branch("x2_d", &x2_d, "x2_d/f");
-  result_mix->Branch("y2_d", &y2_d, "y2_d/f");
-  result_mix->Branch("x2_v", &x2_v, "x2_v/f");
-  result_mix->Branch("y2_v", &y2_v, "y2_v/f");
-  result_mix->Branch("z2_v", &z2_v, "z2_v/f");
+  result_mix->Branch("x2_t", &x2_t, "x2_t/d");
+  result_mix->Branch("y2_t", &y2_t, "y2_t/d");
+  result_mix->Branch("x2_d", &x2_d, "x2_d/d");
+  result_mix->Branch("y2_d", &y2_d, "y2_d/d");
+  result_mix->Branch("x2_v", &x2_v, "x2_v/d");
+  result_mix->Branch("y2_v", &y2_v, "y2_v/d");
+  result_mix->Branch("z2_v", &z2_v, "z2_v/d");
 
   result_mix->Branch("x2_st1", &x2_st1, "x2_st1/d");
   result_mix->Branch("y2_st1", &y2_st1, "y2_st1/d");
   result_mix->Branch("x2_st3", &x2_st3, "x2_st3/d");
   result_mix->Branch("y2_st3", &y2_st3, "y2_st3/d");
 
-  result_mix->Branch("trackSeparation", &trackSeparation, "trackSeparation/f");
+  result_mix->Branch("trackSeparation", &trackSeparation, "trackSeparation/d");
 
   result_mix->Branch("nHits1", &nHits1, "nHits1/i");
   result_mix->Branch("nHits2", &nHits2, "nHits2/i");
@@ -371,15 +383,15 @@ void FinalTree::AnalyzeData_Mix (const int run_id, TFile * file_in)
   result_mix->Branch("nHits2St2", &nHits2St2, "nHits2St2/i");
   result_mix->Branch("nHits2St3", &nHits2St3, "nHits2St3/i");
 
-  result_mix->Branch("chisq1", &chisq1, "chisq1/f");
-  result_mix->Branch("chisq1_upstream", &chisq1_upstream, "chisq1_upstream/f");
-  result_mix->Branch("chisq1_target", &chisq1_target, "chisq1_target/f");
-  result_mix->Branch("chisq1_dump", &chisq1_dump, "chisq1_dump/f");
+  result_mix->Branch("chisq1", &chisq1, "chisq1/d");
+  result_mix->Branch("chisq1_upstream", &chisq1_upstream, "chisq1_upstream/d");
+  result_mix->Branch("chisq1_target", &chisq1_target, "chisq1_target/d");
+  result_mix->Branch("chisq1_dump", &chisq1_dump, "chisq1_dump/d");
 
-  result_mix->Branch("chisq2", &chisq2, "chisq2/f");
-  result_mix->Branch("chisq2_upstream", &chisq2_upstream, "chisq2_upstream/f");
-  result_mix->Branch("chisq2_target", &chisq2_target, "chisq2_target/f");
-  result_mix->Branch("chisq2_dump", &chisq2_dump, "chisq2_dump/f");
+  result_mix->Branch("chisq2", &chisq2, "chisq2/d");
+  result_mix->Branch("chisq2_upstream", &chisq2_upstream, "chisq2_upstream/d");
+  result_mix->Branch("chisq2_target", &chisq2_target, "chisq2_target/d");
+  result_mix->Branch("chisq2_dump", &chisq2_dump, "chisq2_dump/d");
 
 
 
@@ -579,82 +591,82 @@ void FinalTree::AnalyzeGMC(char* input_file)
 
   result_mc->Branch("runID", &runID, "runID/I");
   result_mc->Branch("spillID", &spillID, "spillID/I");
-  result_mc->Branch("weight", &weight, "weight/f");
+  result_mc->Branch("weight", &weight, "weight/d");
   result_mc->Branch("fpga1", &fpga1, "fpga1/I"); 
 
-  result_mc->Branch("true_mass", &true_mass, "true_mass/f");
-  result_mc->Branch("true_pT", &true_pT, "true_pT/f");
-  result_mc->Branch("true_xF", &true_xF, "true_xF/f");
-  result_mc->Branch("true_costh", &true_costh, "true_costh/f");
-  result_mc->Branch("true_phi", &true_phi, "true_phi/f");
+  result_mc->Branch("true_mass", &true_mass, "true_mass/d");
+  result_mc->Branch("true_pT", &true_pT, "true_pT/d");
+  result_mc->Branch("true_xF", &true_xF, "true_xF/d");
+  result_mc->Branch("true_costh", &true_costh, "true_costh/d");
+  result_mc->Branch("true_phi", &true_phi, "true_phi/d");
 
-  result_mc->Branch("mass", &mass, "mass/f");
-  result_mc->Branch("costh", &costh, "costh/f");
-  result_mc->Branch("phi", &phi, "phi/f");
-  result_mc->Branch("pT", &pT, "pT/f");
-  result_mc->Branch("xF", &xF, "xF/f");
-  result_mc->Branch("xT", &xT, "xT/f");
-  result_mc->Branch("xB", &xB, "xB/f");
+  result_mc->Branch("mass", &mass, "mass/d");
+  result_mc->Branch("costh", &costh, "costh/d");
+  result_mc->Branch("phi", &phi, "phi/d");
+  result_mc->Branch("pT", &pT, "pT/d");
+  result_mc->Branch("xF", &xF, "xF/d");
+  result_mc->Branch("xT", &xT, "xT/d");
+  result_mc->Branch("xB", &xB, "xB/d");
 
-  result_mc->Branch("dpx", &dpx, "dpx/f");
-  result_mc->Branch("dpy", &dpy, "dpy/f");
-  result_mc->Branch("dpz", &dpz, "dpz/f");
-  result_mc->Branch("dx", &dx, "dx/f");
-  result_mc->Branch("dy", &dy, "dy/f");
-  result_mc->Branch("dz", &dz, "dz/f");
+  result_mc->Branch("dpx", &dpx, "dpx/d");
+  result_mc->Branch("dpy", &dpy, "dpy/d");
+  result_mc->Branch("dpz", &dpz, "dpz/d");
+  result_mc->Branch("dx", &dx, "dx/d");
+  result_mc->Branch("dy", &dy, "dy/d");
+  result_mc->Branch("dz", &dz, "dz/d");
 
 
-  result_mc->Branch("chisq_upstream", &chisq_upstream, "chisq_upstream/f");
-  result_mc->Branch("chisq_target", &chisq_target, "chisq_target/f");
-  result_mc->Branch("chisq_dump", &chisq_dump, "chisq_dump/f");
-  result_mc->Branch("chisq_dimuon", &chisq_dimuon, "chisq_dimuon/f");
+  result_mc->Branch("chisq_upstream", &chisq_upstream, "chisq_upstream/d");
+  result_mc->Branch("chisq_target", &chisq_target, "chisq_target/d");
+  result_mc->Branch("chisq_dump", &chisq_dump, "chisq_dump/d");
+  result_mc->Branch("chisq_dimuon", &chisq_dimuon, "chisq_dimuon/d");
 
 
   chisq2 =-9999.0; chisq2_upstream =-9999.0; chisq2_target=-9999.0;chisq2_dump =-9999.0;
   chisq1 =-9999.0; chisq1_upstream =-9999.0; chisq1_target=-9999.0;chisq1_dump =-9999.0;
 
 
-  result_mc->Branch("chisq1", &chisq1, "chisq1/f");
-  result_mc->Branch("chisq1_upstream", &chisq1_upstream, "chisq1_upstream/f");
-  result_mc->Branch("chisq1_target", &chisq1_target, "chisq1_target/f");
-  result_mc->Branch("chisq1_dump", &chisq1_dump, "chisq1_dump/f");
+  result_mc->Branch("chisq1", &chisq1, "chisq1/d");
+  result_mc->Branch("chisq1_upstream", &chisq1_upstream, "chisq1_upstream/d");
+  result_mc->Branch("chisq1_target", &chisq1_target, "chisq1_target/d");
+  result_mc->Branch("chisq1_dump", &chisq1_dump, "chisq1_dump/d");
 
-  result_mc->Branch("chisq2", &chisq2, "chisq2/f");
-  result_mc->Branch("chisq2_upstream", &chisq2_upstream, "chisq2_upstream/f");
-  result_mc->Branch("chisq2_target", &chisq2_target, "chisq2_target/f");
-  result_mc->Branch("chisq2_dump", &chisq2_dump, "chisq2_dump/f");
-
-
-  result_mc->Branch("px1", &px1, "px1/f");
-  result_mc->Branch("py1", &py1, "py1/f");
-  result_mc->Branch("pz1", &pz1, "pz1/f");
-  result_mc->Branch("px2", &px2, "px2/f");
-  result_mc->Branch("py2", &py2, "py2/f");
-  result_mc->Branch("pz2", &pz2, "pz2/f");
+  result_mc->Branch("chisq2", &chisq2, "chisq2/d");
+  result_mc->Branch("chisq2_upstream", &chisq2_upstream, "chisq2_upstream/d");
+  result_mc->Branch("chisq2_target", &chisq2_target, "chisq2_target/d");
+  result_mc->Branch("chisq2_dump", &chisq2_dump, "chisq2_dump/d");
 
 
-  result_mc->Branch("px1_st1", &px1_st1, "px1_st1/f");
-  result_mc->Branch("py1_st1", &py1_st1, "py1_st1/f");
-  result_mc->Branch("pz1_st1", &pz1_st1, "pz1_st1/f");
-  result_mc->Branch("px2_st1", &px2_st1, "px2_st1/f");
-  result_mc->Branch("py2_st1", &py2_st1, "py2_st1/f");
-  result_mc->Branch("pz2_st1", &pz2_st1, "pz2_st1/f");
+  result_mc->Branch("px1", &px1, "px1/d");
+  result_mc->Branch("py1", &py1, "py1/d");
+  result_mc->Branch("pz1", &pz1, "pz1/d");
+  result_mc->Branch("px2", &px2, "px2/d");
+  result_mc->Branch("py2", &py2, "py2/d");
+  result_mc->Branch("pz2", &pz2, "pz2/d");
 
 
-  result_mc->Branch("px1_st3", &px1_st3, "px1_st3/f");
-  result_mc->Branch("py1_st3", &py1_st3, "py1_st3/f");
-  result_mc->Branch("pz1_st3", &pz1_st3, "pz1_st3/f");
-  result_mc->Branch("px2_st3", &px2_st3, "px2_st3/f");
-  result_mc->Branch("py2_st3", &py2_st3, "py2_st3/f");
-  result_mc->Branch("pz2_st3", &pz2_st3, "pz2_st3/f");
+  result_mc->Branch("px1_st1", &px1_st1, "px1_st1/d");
+  result_mc->Branch("py1_st1", &py1_st1, "py1_st1/d");
+  result_mc->Branch("pz1_st1", &pz1_st1, "pz1_st1/d");
+  result_mc->Branch("px2_st1", &px2_st1, "px2_st1/d");
+  result_mc->Branch("py2_st1", &py2_st1, "py2_st1/d");
+  result_mc->Branch("pz2_st1", &pz2_st1, "pz2_st1/d");
 
-  result_mc->Branch("x1_t", &x1_t, "x1_t/f");
-  result_mc->Branch("y1_t", &y1_t, "y1_t/f");
-  result_mc->Branch("x1_d", &x1_d, "x1_d/f");
-  result_mc->Branch("y1_d", &y1_d, "y1_d/f");
-  result_mc->Branch("x1_v", &x1_v, "x1_v/f");
-  result_mc->Branch("y1_v", &y1_v, "y1_v/f");
-  result_mc->Branch("z1_v", &z1_v, "z1_v/f");
+
+  result_mc->Branch("px1_st3", &px1_st3, "px1_st3/d");
+  result_mc->Branch("py1_st3", &py1_st3, "py1_st3/d");
+  result_mc->Branch("pz1_st3", &pz1_st3, "pz1_st3/d");
+  result_mc->Branch("px2_st3", &px2_st3, "px2_st3/d");
+  result_mc->Branch("py2_st3", &py2_st3, "py2_st3/d");
+  result_mc->Branch("pz2_st3", &pz2_st3, "pz2_st3/d");
+
+  result_mc->Branch("x1_t", &x1_t, "x1_t/d");
+  result_mc->Branch("y1_t", &y1_t, "y1_t/d");
+  result_mc->Branch("x1_d", &x1_d, "x1_d/d");
+  result_mc->Branch("y1_d", &y1_d, "y1_d/d");
+  result_mc->Branch("x1_v", &x1_v, "x1_v/d");
+  result_mc->Branch("y1_v", &y1_v, "y1_v/d");
+  result_mc->Branch("z1_v", &z1_v, "z1_v/d");
 
   result_mc->Branch("x1_st1", &x1_st1, "x1_st1/d");
   result_mc->Branch("y1_st1", &y1_st1, "y1_st1/d");
@@ -662,20 +674,20 @@ void FinalTree::AnalyzeGMC(char* input_file)
   result_mc->Branch("y1_st3", &y1_st3, "y1_st3/d");
 
 
-  result_mc->Branch("x2_t", &x2_t, "x2_t/f");
-  result_mc->Branch("y2_t", &y2_t, "y2_t/f");
-  result_mc->Branch("x2_d", &x2_d, "x2_d/f");
-  result_mc->Branch("y2_d", &y2_d, "y2_d/f");
-  result_mc->Branch("x2_v", &x2_v, "x2_v/f");
-  result_mc->Branch("y2_v", &y2_v, "y2_v/f");
-  result_mc->Branch("z2_v", &z2_v, "z2_v/f");
+  result_mc->Branch("x2_t", &x2_t, "x2_t/d");
+  result_mc->Branch("y2_t", &y2_t, "y2_t/d");
+  result_mc->Branch("x2_d", &x2_d, "x2_d/d");
+  result_mc->Branch("y2_d", &y2_d, "y2_d/d");
+  result_mc->Branch("x2_v", &x2_v, "x2_v/d");
+  result_mc->Branch("y2_v", &y2_v, "y2_v/d");
+  result_mc->Branch("z2_v", &z2_v, "z2_v/d");
 
   result_mc->Branch("x2_st1", &x2_st1, "x2_st1/d");
   result_mc->Branch("y2_st1", &y2_st1, "y2_st1/d");
   result_mc->Branch("x2_st3", &x2_st3, "x2_st3/d");
   result_mc->Branch("y2_st3", &y2_st3, "y2_st3/d");
 
-  result_mc->Branch("trackSeparation", &trackSeparation, "trackSeparation/f");
+  result_mc->Branch("trackSeparation", &trackSeparation, "trackSeparation/d");
 
   result_mc->Branch("nHits1", &nHits1, "nHits1/i");
   result_mc->Branch("nHits2", &nHits2, "nHits2/i");
